@@ -1,6 +1,67 @@
 @TaskManagement.Api_HostAddress = http://localhost:5095
+@token = replace-with-access-token
+@taskId = replace-with-task-id
 
-GET {{TaskManagement.Api_HostAddress}}/weatherforecast/
+### Register a user
+POST {{TaskManagement.Api_HostAddress}}/api/auth/register
+Content-Type: application/json
+
+{
+  "email": "user@example.com",
+  "password": "StrongPass123!"
+}
+
+### Log in
+POST {{TaskManagement.Api_HostAddress}}/api/auth/login
 Accept: application/json
+Content-Type: application/json
+
+{
+  "email": "user@example.com",
+  "password": "StrongPass123!"
+}
+
+### Get current user
+GET {{TaskManagement.Api_HostAddress}}/api/auth/me
+Authorization: Bearer {{token}}
+
+### Get all tasks
+GET {{TaskManagement.Api_HostAddress}}/api/tasks
+Authorization: Bearer {{token}}
+
+### Get a task
+GET {{TaskManagement.Api_HostAddress}}/api/tasks/{{taskId}}
+Authorization: Bearer {{token}}
+
+### Get a task that does not exist
+GET {{TaskManagement.Api_HostAddress}}/api/tasks/00000000-0000-0000-0000-000000000000
+Authorization: Bearer {{token}}
+
+### Create a task
+POST {{TaskManagement.Api_HostAddress}}/api/tasks
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "title": "Finish the API",
+  "description": "Implement and verify task management endpoints"
+}
+
+### Update a task title
+PUT {{TaskManagement.Api_HostAddress}}/api/tasks/{{taskId}}
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "title": "Finish and test the API"
+}
+
+### Complete a task
+PATCH {{TaskManagement.Api_HostAddress}}/api/tasks/{{taskId}}/complete
+Authorization: Bearer {{token}}
+
+### Delete a task
+DELETE {{TaskManagement.Api_HostAddress}}/api/tasks/{{taskId}}
+Authorization: Bearer {{token}}
 
 ###
